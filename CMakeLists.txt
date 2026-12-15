@@ -24,12 +24,13 @@ fetch_external_module(
 
 # Build and install Tester library											
 add_library(LangulusTesting STATIC source/Main.cpp)
+langulus_enable_ipo(LangulusTesting)
 
 target_include_directories(LangulusTesting PUBLIC include)
 
 # Each test inherits the framework build environment, as well as doctest
 target_link_libraries(LangulusTesting
-   PUBLIC   LangulusPercist
+   PUBLIC   LangulusPercistHeaders
             doctest
 )
 
