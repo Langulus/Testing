@@ -20,12 +20,10 @@
 #include <Langulus/CT/DefineTag.hpp>
 #include <Langulus/CT/Members.hpp>
 #include <Langulus/CT/POD.hpp>
-#include <Langulus/CT/Pooled.hpp>
 #include <Langulus/CT/Convertible.hpp>
 #include <Langulus/CT/Describable.hpp>
 #include <Langulus/CT/Able.hpp>
-//#include "ReferencedType.hpp"
-//#include "PackedPointers.hpp"
+#include <Langulus/CT/Pooled.hpp>
 #include <string>
 
 using namespace Langulus;
@@ -35,12 +33,6 @@ using namespace Langulus;
 /// The types in this file act as a comprehensive list for testing with       
 /// each and every function, container and pattern the framework provides.    
 ///                                                                           
-
-/// MARK: Metas                                                               
-/*using RTTI::DMeta;
-using RTTI::TMeta;
-using RTTI::CMeta;
-using RTTI::VMeta;*/
 
 namespace Langulus::Annies
 {
