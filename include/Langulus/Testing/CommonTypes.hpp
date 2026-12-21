@@ -220,7 +220,7 @@ namespace Langulus::Tags
       using CTTI_DefineTag = NamedTag<"int">;
    };
    struct ConflictingName3 {
-      using CTTI_DefineTag = NamedTag<"create">;
+      using CTTI_DefineTag = NamedTag<"testcreate">;
    };
    struct ConflictingName4 {
       using CTTI_DefineTag = NamedTag<"Pi::Number">;
@@ -238,10 +238,10 @@ namespace Langulus::Flow
 /// MARK: Verbs                                                               
 namespace Langulus::Verbs
 {
-   /// Defines a verb                                                         
+   /// Keep fixture tokens distinct from Flow's production Create verb.
    struct TestCreate {
       using CTTI_Versioned    = Version<6, 10>;
-      using CTTI_DefineVerb   = NamedVerb<"create", "destroy", 5.f>;
+      using CTTI_DefineVerb   = NamedVerb<"testcreate", "testdestroy", 5.f>;
       using CTTI_DefineVerbOp = NamedOperator<" + ", " - ">;
       using CTTI_Info = Yes<
          "Used for allocating new elements. "
@@ -253,7 +253,7 @@ namespace Langulus::Verbs
    };
 
    struct ConflictingByPosToken1 {
-      using CTTI_DefineVerb = NamedVerb<"create", "destroy_alt", 5.f>;
+      using CTTI_DefineVerb = NamedVerb<"testcreate", "destroy_alt", 5.f>;
       using CTTI_DefineVerbOp = NamedOperator<" ++ ", " -- ">;
    };
    struct ConflictingByPosToken2 {
@@ -266,7 +266,7 @@ namespace Langulus::Verbs
    };
 
    struct ConflictingByNegToken1 {
-      using CTTI_DefineVerb = NamedVerb<"create_alt", "destroy", 5.f>;
+      using CTTI_DefineVerb = NamedVerb<"create_alt", "testdestroy", 5.f>;
       using CTTI_DefineVerbOp = NamedOperator<" ++ ", " -- ">;
    };
    struct ConflictingByNegToken2 {
