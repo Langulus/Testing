@@ -238,11 +238,11 @@ namespace Langulus::Flow
 /// MARK: Verbs                                                               
 namespace Langulus::Verbs
 {
-   /// Keep fixture tokens distinct from Flow's production Create verb.
+   /// Keep fixture tokens and operators distinct from production verbs.
    struct TestCreate {
       using CTTI_Versioned    = Version<6, 10>;
       using CTTI_DefineVerb   = NamedVerb<"testcreate", "testdestroy", 5.f>;
-      using CTTI_DefineVerbOp = NamedOperator<" + ", " - ">;
+      using CTTI_DefineVerbOp = NamedOperator<" +~+ ", " -~- ">;
       using CTTI_Info = Yes<
          "Used for allocating new elements. "
          "If the type you're creating has	a producer, "
@@ -280,7 +280,7 @@ namespace Langulus::Verbs
 
    struct ConflictingByPosOp1 {
       using CTTI_DefineVerb = NamedVerb<"create_alt", "destroy_alt", 5.f>;
-      using CTTI_DefineVerbOp = NamedOperator<" + ", " -- ">;
+      using CTTI_DefineVerbOp = NamedOperator<" +~+ ", " -- ">;
    };
    struct ConflictingByPosOp2 {
       using CTTI_DefineVerb = NamedVerb<"create_alt3", "destroy_alt3", 5.f>;
@@ -293,7 +293,7 @@ namespace Langulus::Verbs
 
    struct ConflictingByNegOp1 {
       using CTTI_DefineVerb = NamedVerb<"create_alt", "destroy_alt", 5.f>;
-      using CTTI_DefineVerbOp = NamedOperator<" ++ ", " - ">;
+      using CTTI_DefineVerbOp = NamedOperator<" ++ ", " -~- ">;
    };
    struct ConflictingByNegOp2 {
       using CTTI_DefineVerb = NamedVerb<"create_alt4", "destroy_alt4", 5.f>;
